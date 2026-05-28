@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programación de Aula - Junio 2026</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent-fq: #0ea5e9;
+            --accent-val1: #10b981;
+            --accent-val2: #f59e0b;
+            --accent-izot: #8b5cf6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background-color: var(--bg-card);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .tab-btn:hover {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+        }
+
+        .tab-btn.active {
+            color: white;
+        }
+
+        /* Colores dinámicos para pestañas activas */
+        .tab-btn[data-tab="fq"].active { background-color: var(--accent-fq); }
+        .tab-btn[data-tab="val1"].active { background-color: var(--accent-val1); }
+        .tab-btn[data-tab="val2"].active { background-color: var(--accent-val2); }
+        .tab-btn[data-tab="izot"].active { background-color: var(--accent-izot); }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .info-panel {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #cbd5e1;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .fq-panel { border-left-color: var(--accent-fq); }
+        .val1-panel { border-left-color: var(--accent-val1); }
+        .val2-panel { border-left-color: var(--accent-val2); }
+        .izot-panel { border-left-color: var(--accent-izot); }
+
+        .timeline {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .timeline-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+        }
+
+        .date-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background-color: #f1f5f9;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .resources-links {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--border);
+        }
+
+        .resources-links a {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 1rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .resources-links a:hover {
+            text-decoration: underline;
+        }
+
+        .resources-links a::before {
+            content: '🔗 ';
+            margin-right: 4px;
+        }
+
+        .badge-grupo {
+            display: inline-block;
+            padding: 0.1rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+            margin-left: 0.5rem;
+        }
+        .bg-c { background-color: #3b82f6; }
+        .bg-e { background-color: #ec4899; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Programación Didáctica de Aula</h1>
+        <p>Tercer Trimestre • Periodo Final: 1 de Junio - 18 de Junio de 2026</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="fq">Física y Química (3º ESO)</button>
+        <button class="tab-btn" data-tab="val1">Valores Éticos (1º ESO)</button>
+        <button class="tab-btn" data-tab="val2">Valores Éticos (2º ESO)</button>
+        <button class="tab-btn" data-tab="izot">IZOT (4º ESO - E)</button>
+    </div>
+
+    <div id="fq" class="tab-content active">
+        <div class="info-panel fq-panel">
+            <h2>Física y Química - 3º de la ESO (Grupos C y E)</h2>
+            <p><strong>Metodología de cierre:</strong> Clase Invertida (Flipped Classroom) combinada con evaluación por pares para Dinámica y Energía. Del 8 al 18 de junio se pasa a un modelo bimodal de recuperación y profundización.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="date-badge">Del 1 al 4 de Junio</span>
+                <h3>Cierre de Cinemática y Lanzamiento del Proyecto</h3>
+                <p>Últimos ajustes y resolución de dudas del bloque de cinemática. Organización de los equipos de trabajo para la inversión de aula. Reparto de temas: Dinámica (Leyes de Newton) y Energía (Trabajo, Potencia y tipos de energía).</p>
+                <p><em>Sesiones implicadas:</em> 3ºC (Mar, Mié, Jue) | 3ºE (Mié)</p>
+                <div class="resources-links">
+                    <a href="https://phet.colorado.edu/es/simulations/category/physics" target="_blank">Simulaciones PhET Física</a>
+                    <a href="https://www.khanacademy.org" target="_blank">Khan Academy - Física</a>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <span class="date-badge">Del 5 al 9 de Junio</span>
+                <h3>Flipped Classroom: Alumnado como Docente y Evaluador</h3>
+                <p>Exposiciones magistrales por parte de los grupos cooperativos. Cada equipo asume el rol de profesorado explicando los conceptos clave de Dinámica/Energía y propone una pequeña rúbrica para evaluar a sus compañeros.</p>
+                <p><em>Sesiones implicadas:</em> 3ºC (Mar, Mié, Jue) | 3ºE (Vie 5, Mié 10*) </p>
+                <div class="resources-links">
+                    <a href="https://www.rubricamaker.com" target="_blank">Herramienta Generación Rúbricas</a>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <span class="date-badge">Del 10 al 18 de Junio</span>
+                <h3>Periodo de Exámenes Finales y Plan Bimodal</h3>
+                <p><strong>Bloque A (Alumnado Pendiente):</strong> Clases de repaso focalizadas, resolución de exámenes de años anteriores y dudas de cara a las pruebas oficiales.</p>
+                <p><strong>Bloque B (Alumnado Aprobado):</strong> Talleres de introducción a la física de 4º ESO (Vectores complejos, formulación orgánica básica) y dinámicas de reflexión sobre la ciencia en la sociedad.</p>
+                <div class="resources-links">
+                    <a href="https://www.fisicalab.com/" target="_blank">Fisicalab (Recursos de Repaso)</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="val1" class="tab-content">
+        <div class="info-panel val1-panel">
+            <h2>Valores Éticos - 1º de la ESO <span class="badge-grupo bg-c">1ºC</span> <span class="badge-grupo bg-e">1ºE</span></h2>
+            <p><strong>Proyecto Central:</strong> Dinámica de juego interactivo "Reparto Desigual de Recursos Mundiales" y debates socioeconómicos estructurados.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="date-badge">Semana del 1 al 5 de Junio</span>
+                <h3>Ejecución del Juego de Rol y Simulación</h3>
+                <p>Inicio de la dinámica. Se dividen los grupos simulando la población mundial, entregando materiales de manera intencionadamente desigual (cartulinas, tijeras, pegamento ilimitado a unos; un lápiz roto a otros). Observación directa de las primeras reacciones, quejas y estrategias de supervivencia comercial.</p>
+                <p><em>Sesiones:</em> 1ºE (Martes 10:50) | 1ºC (Jueves 13:10)</p>
+                <div class="resources-links">
+                    <a href="https://www.oxfamintermon.org/es/publicaciones/informes" target="_blank">Informes de Desigualdad Oxfam Intermón</a>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <span class="date-badge">Semana del 8 al 12 de Junio</span>
+                <h3>Fase de Debate Avanzado y Conceptualización</h3>
+                <p>Análisis institucional de lo ocurrido en el juego. Relación directa de la experiencia vivida en el aula con la economía mundial, tipologías de gobiernos, explotación indiscriminada de recursos y los movimientos migratorios derivados de la brecha entre el 1er y 3er mundo.</p>
+                <div class="resources-links">
+                    <a href="https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/" target="_blank">Objetivos de Desarrollo Sostenible (ODS) - ONU</a>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <span class="date-badge">Del 15 al 18 de Junio</span>
+                <h3>Cierre Trimestral y Evaluaciones Finales</h3>
+                <p><strong>Alumnado Pendiente:</strong> Entrega de porfolios recuperadores y defensas orales individuales.<br><strong>Alumnado Aprobado:</strong> Cinefórum y redacción de manifiestos éticos personales para el cambio social global.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="val2" class="tab-content">
+        <div class="info-panel val2-panel">
+            <h2>Valores Éticos - 2º de la ESO</h2>
+            <p><strong>Unidad Didáctica:</strong> La Ética en el Ocio. Enfoque crítico hacia el consumo digital, adicciones comportamentales y la mercantilización del tiempo libre.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="date-badge">Del 1 al 5 de Junio</span>
+                <h3>Cinefórum Técnico: "El dilema de las redes" (Netflix)</h3>
+                <p>Proyección del documental/drama centrado en cómo las plataformas de ocio digital están diseñadas éticamente (o no) para capturar la atención de los jóvenes. Análisis de algoritmos y sesgos cognitivos.</p>
+                <div class="resources-links">
+                    <a href="https://www.thesocialdilemma.com/" target="_blank">Web Oficial - El Dilema de las Redes</a>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <span class="date-badge">Del 8 al 12 de Junio</span>
+                <h3>Asambleas de Debate Estructurado</h3>
+                <p>Puntos de discusión obligatorios: ¿Somos libres durante nuestro ocio o estamos consumiendo lo que dictan las Big Tech? Ludopatía encubierta (Loot boxes en videojuegos) y gestión saludable del aburrimiento.</p>
+                <div class="resources-links">
+                    <a href="https://www.pantallasamigas.net/" target="_blank">PantallasAmigas - Ocio Seguro y Saludable</a>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <span class="date-badge">Del 15 al 18 de Junio</span>
+                <h3>Actividades Diferenciadas Post-Exámenes</h3>
+                <p>Sesiones de autoevaluación grupal del curso. Actividades de introducción a dilemas morales complejos preparados para el nivel de 3º de la ESO.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="izot" class="tab-content">
+        <div class="info-panel izot-panel">
+            <h2>IZOT - 4º de la ESO (Grupo E)</h2>
+            <p><strong>Proyecto Práctico de Laboratorio:</strong> Química Orgánica Aplicada - Jabones artesanales mediante saponificación tradicional y análisis de variables en el proceso.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="date-badge">Últimas semanas de Mayo al 4 de Junio</span>
+                <h3>Fase Experimental de Laboratorio</h3>
+                <p>Trabajo práctico en el laboratorio (Lunes 12:15, Jueves 14:05). Aprendizaje y manejo de bases de glicerina y ejecución del método de saponificación artesanal con aceites. Modificación sistemática de variantes en el proceso (temperatura, aromas, tiempos de curado) y registro en el diario de laboratorio.</p>
+                <div class="resources-links">
+                    <a href="https://www.descubrelaquimica.com" target="_blank">Fundamentos Químicos de la Saponificación</a>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <span class="date-badge">Lunes, 8 de Junio (Hito del Proyecto)</span>
+                <h3>Visita Guiada Externa: "Jabones de Montse"</h3>
+                <p>Salida pedagógica del centro educativo. Visita técnica al taller artesanal de Montse para contrastar los resultados de laboratorio escolar con un entorno productivo real y semi-industrial. Entrevista con la experta sobre optimización del proceso.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="date-badge">Del 9 al 18 de Junio</span>
+                <h3>Cierre de Proyecto y Plan de Contingencia Académica</h3>
+                <p>Redacción de la memoria final del proyecto IZOT. Exposición de las muestras finales de jabones.<br><strong>Atención a la diversidad:</strong> Paralelamente, sesiones específicas para el alumnado que requiera recuperar competencias no adquiridas en trimestres previos.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Quitar clase activa a todos los botones
+                tabs.forEach(btn => btn.classList.remove('active'));
+                // Quitar clase activa a todos los contenidos
+                contents.forEach(content => content.classList.remove('active'));
+
+                // Añadir activa al botón pulsado
+                tab.classList.add('active');
+                // Mostrar el contenido correspondiente
+                const targetTab = tab.getAttribute('data-tab');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
